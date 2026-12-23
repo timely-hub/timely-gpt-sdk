@@ -3,9 +3,11 @@
 Timely API 는 발급받은 연동 키(`tgpt_sk_...`) 하나로 OpenAI, Claude, Upstage Solar, Google Gemini 모델을 **각 공급사의 공식 API 형식 그대로** 호출하는 방식입니다.
 공식 SDK 코드에서 `baseURL` 과 API 키만 바꾸면 되고, 사용량은 Timely AI 크레딧으로 차감됩니다.
 
+> **최종 수정일: 2026년 12월 23일** — 사용 가능한 모델 목록과 예시 모델을 현재 지원 기준으로 고쳤습니다. 바뀐 내용은 [변경 이력](#변경-이력)을 참고하세요.
+
 | 모델 | 호출 형식 | 사용하는 SDK |
 | --- | --- | --- |
-| OpenAI (GPT) | OpenAI API (`chat/completions`, `responses`) | [OpenAI SDK](https://platform.openai.com/docs/api-reference/introduction) |
+| OpenAI (GPT) | OpenAI API (`chat/completions`, `responses`, `embeddings`) | [OpenAI SDK](https://platform.openai.com/docs/api-reference/introduction) |
 | Claude | Anthropic Messages API (`/v1/messages`) | [Anthropic SDK](https://docs.anthropic.com/en/api/messages) |
 | Solar (Upstage) | Upstage API (`chat/completions`, OpenAI 호환) | [OpenAI SDK](https://console.upstage.ai/docs/capabilities/chat) |
 | Gemini (Google) | Gemini API (`generateContent`) | [Google Gen AI SDK](https://ai.google.dev/gemini-api/docs) |
@@ -28,6 +30,7 @@ Timely API 는 발급받은 연동 키(`tgpt_sk_...`) 하나로 OpenAI, Claude, 
 - [비용 및 크레딧](#비용-및-크레딧)
 - [코딩 에이전트 연동](#코딩-에이전트-연동)
 - [기존 OpenAI 호환 모드와의 차이](#기존-openai-호환-모드와의-차이)
+- [변경 이력](#변경-이력)
 
 ## 기본 주소
 
@@ -174,7 +177,7 @@ const client = new Anthropic({
 
 ```typescript
 const message = await client.messages.create({
-  model: "claude-sonnet-4-6",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "안녕하세요!" }],
 });
@@ -186,7 +189,7 @@ console.log(message.content);
 
 ```typescript
 const stream = client.messages.stream({
-  model: "claude-sonnet-4-6",
+  model: "claude-sonnet-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "긴 이야기를 들려주세요." }],
 });
@@ -207,7 +210,7 @@ client = Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "안녕하세요!"}],
 )
@@ -322,16 +325,20 @@ curl "https://hello.timelyai.io/api/v2/chat/direct/google/v1beta/models/gemini-3
 ## 사용 가능한 모델
 
 모델 목록은 각 공급사와 Timely AI 모델 카탈로그를 따르며, 변동될 수 있습니다.
-아래는 2026년 11월 27일 기준 목록입니다. 모델명은 **공급사 공식 이름**을 그대로 쓰고, `openai/`·`anthropic/`·`upstage/`·`google/` 같은 접두를 붙이지 않습니다.
+아래는 2026년 12월 23일 기준 목록입니다. 모델명은 **공급사 공식 이름**을 그대로 쓰고, `openai/`·`anthropic/`·`upstage/`·`google/` 같은 접두를 붙이지 않습니다.
 
 | 공급사 | 모델 |
 | --- | --- |
-| OpenAI (23종) | `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-astra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.5`, `gpt-5.5-pro`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano`, `gpt-5.3-codex`, `gpt-5.2`, `gpt-5.1`, `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-4.1`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4o-mini`, `o3` |
-| Claude (13종) | `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5`, `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-sonnet-4-6`, `claude-sonnet-4-5`, `claude-haiku-4-5` |
-| Solar (2종) | `solar-pro4`, `solar-mini4` |
-| Gemini (9종) | `gemini-4-argon`, `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.6-flash`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`, `gemini-3-flash-preview` |
+| OpenAI (23종) | `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-astra`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.5`, `gpt-5.5-pro`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano`, `gpt-5.3-codex`, `gpt-5.2`, `gpt-5.1`, `gpt-4.1`, `gpt-4.1-mini`, `gpt-4o`, `gpt-4o-mini` |
+| OpenAI Healthcare (5종) | `gpt-6.3-astra-healthcare`, `gpt-6.2-sol-healthcare`, `gpt-6.1-sol-healthcare`, `gpt-6.1-terra-healthcare`, `gpt-6-luna-healthcare` |
+| OpenAI 임베딩 (2종) | `text-embedding-3-large`, `text-embedding-3-small` |
+| Claude (12종) | `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5`, `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5` |
+| Solar (3종) | `solar-pro4`, `solar-mini-4-5`, `solar-mini4` |
+| Gemini (13종) | `gemini-helium`, `gemini-4-neon`, `gemini-4-hydrogen`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.6-flash`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`, `gemini-3.1-flash-lite`, `gemini-3-flash-preview` |
 
 - `gpt-5.5-pro` 와 `gpt-5.3-codex` 는 Responses API(`/responses`)로만 호출할 수 있습니다. Chat Completions 로 호출하면 404 가 반환됩니다.
+- 임베딩 모델은 `POST /embeddings` 로만 호출할 수 있습니다.
+- 「무료 모델 사용」이 켜진 스페이스에서는 무료 모델(`claude-haiku-5-5`, `gpt-6-luna`, `gemini-3.1-flash-lite`)을 Timely API 로 호출할 수 없습니다(403). 그 밖의 스페이스에서는 크레딧을 차감하고 사용할 수 있습니다.
 - 각 주소에서는 그 공급사의 모델만 호출할 수 있습니다(예: OpenAI 주소에서 Solar 모델은 404).
 - Grok 등 그 밖의 공급사 모델은 Timely API 에서 제공하지 않습니다.
 
@@ -363,8 +370,9 @@ curl https://hello.timelyai.io/api/v2/chat/direct/google/v1beta/models \
 | --- | --- |
 | `POST /chat/completions` | ✅ (스트리밍 포함) |
 | `POST /responses` | ✅ (스트리밍 포함) |
+| `POST /embeddings` | ✅ |
 | `GET /models`, `GET /models/{id}` | ✅ |
-| 임베딩, 이미지, 오디오, 파일, 배치, Assistants 등 | ❌ (404) |
+| 이미지, 오디오, 파일, 배치, Assistants 등 | ❌ (404) |
 
 다음 기능은 요청 시 400 으로 거절됩니다.
 
@@ -433,7 +441,7 @@ curl https://hello.timelyai.io/api/v2/chat/direct/google/v1beta/models \
 | 400 | 잘못된 요청 또는 지원하지 않는 기능 | 요청 파라미터와 [지원 범위](#지원-범위)를 확인하세요 |
 | 401 | 인증 실패 | API 키와 `baseURL` 을 확인하세요. 키를 재발급하면 이전 키는 비활성화됩니다 |
 | 402 | 크레딧 부족 또는 한도 초과 | 메시지에 어느 한도(스페이스 크레딧·멤버 제한량·그룹 월별 총량·부서·개인 한도)인지 표시됩니다. 관리자에게 문의하세요 |
-| 403 | 사용이 제한된 모델, 또는 허용되지 않은 IP 주소 | 스페이스 또는 소속 그룹에서 꺼 둔 모델이거나, 스페이스의 IP 접속 제한에 걸린 주소입니다. 관리자에게 문의하세요 |
+| 403 | 사용이 제한된 모델, 또는 허용되지 않은 IP 주소 | 스페이스 또는 소속 그룹에서 꺼 둔 모델이거나, 무료 모델을 사용하는 스페이스에서 무료 모델을 호출했거나, 스페이스의 IP 접속 제한에 걸린 주소입니다. 관리자에게 문의하세요 |
 | 404 | 제공하지 않는 모델 또는 경로 | [사용 가능한 모델](#사용-가능한-모델) 목록의 이름을 사용하세요 |
 | 429 | Rate Limit 초과 | 잠시 후 다시 시도하세요 |
 | 502 | 모델 공급사 연결 실패 | 잠시 후 다시 시도하고, 계속되면 관리자에게 문의하세요 |
@@ -498,7 +506,7 @@ Rate Limit 은 **크레딧 잔액에 따라 동적으로 조정**되며, OpenAI�
 | 항목 | 기존 OpenAI 호환 모드 | Timely API |
 | --- | --- | --- |
 | 주소 | `.../api/v2/chat/bridge/openai` | `.../api/v2/chat/direct/openai/v1`, `.../api/v2/chat/direct/anthropic`, `.../api/v2/chat/direct/upstage/v1`, `.../api/v2/chat/direct/google` |
-| 모델명 | `openai/gpt-5.5`, `anthropic/claude-sonnet-4.6`, `upstage/solar-pro4`, `google/gemini-3.5-flash` | `gpt-5.5`, `claude-sonnet-4-6`, `solar-pro4`, `gemini-3.5-flash` |
+| 모델명 | `openai/gpt-5.5`, `anthropic/claude-sonnet-5`, `upstage/solar-pro4`, `google/gemini-3.5-flash` | `gpt-5.5`, `claude-sonnet-5`, `solar-pro4`, `gemini-3.5-flash` |
 | Claude 호출 형식 | OpenAI Chat Completions 형식 | Anthropic Messages 형식 |
 | Gemini 호출 형식 | OpenAI Chat Completions 형식 | Gemini API(`generateContent`) 형식 |
 | 제공 모델 | OpenAI, Claude, Gemini, Grok, Solar 등 | OpenAI, Claude, Solar, Gemini |
@@ -506,3 +514,18 @@ Rate Limit 은 **크레딧 잔액에 따라 동적으로 조정**되며, OpenAI�
 
 기존 OpenAI 호환 모드에서 옮겨 올 때는 `baseURL` 을 공급사별 주소로 바꾸고, 모델명에서 `openai/`·`anthropic/`·`upstage/`·`google/` 접두를 뗀 공식 이름으로 바꿉니다.
 Claude 는 OpenAI SDK 가 아니라 Anthropic SDK 로, Gemini 는 Google Gen AI SDK 로 호출해야 합니다.
+
+## 변경 이력
+
+### 2026년 12월 23일
+
+- **지원 목록에서 제외한 모델**
+  - Claude: `claude-opus-4-6`, `claude-sonnet-4-6`, `claude-sonnet-4-5`, `claude-haiku-4-5`
+  - OpenAI: `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `o3`
+- **지원 목록에 추가한 모델**
+  - Claude: `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`
+  - OpenAI: `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6-luna`, Healthcare 모델 5종, 임베딩 모델 2종
+  - Solar: `solar-mini-4-5`
+  - Gemini: `gemini-helium`, `gemini-4-neon`, `gemini-4-hydrogen`, `gemini-3.1-flash-lite`
+- Claude 호출 예시의 모델을 `claude-sonnet-4-6` 에서 `claude-sonnet-5-6` 으로 바꿨습니다.
+- OpenAI 임베딩(`POST /embeddings`)을 지원 범위에 추가했습니다.
