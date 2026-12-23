@@ -418,7 +418,7 @@ OpenAI 호환 모드(`.../bridge/openai`)는 2026년 11월 18일에 종료되었
 | --- | --- | --- |
 | `openai/…` | `.../direct/openai/v1` | `baseURL`, 모델명에서 `openai/` 접두 제거 (`openai/gpt-5.5` → `gpt-5.5`) |
 | `upstage/…` | `.../direct/upstage/v1` | `baseURL`, 모델명에서 `upstage/` 접두 제거 (`upstage/solar-pro4` → `solar-pro4`) |
-| `anthropic/…` | `.../direct/anthropic` | **Anthropic SDK 로 교체**, 모델명 변경 (`anthropic/claude-sonnet-4.6` → `claude-sonnet-4-6`) |
+| `anthropic/…` | `.../direct/anthropic` | **Anthropic SDK 로 교체**, 모델명 변경 (`anthropic/claude-sonnet-5` → `claude-sonnet-5`) |
 | `google/…` (Gemini) | `.../direct/google` | **Google Gen AI SDK 로 교체**, 모델명에서 `google/` 접두 제거 (`google/gemini-3-flash-preview` → `gemini-3-flash-preview`). 이미지 생성 모델은 제공하지 않습니다 |
 | Grok 등 그 밖의 모델 | 없음 | Timely API 에서 제공하지 않습니다 |
 
